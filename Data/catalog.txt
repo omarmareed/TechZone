@@ -1,0 +1,30 @@
+78|Laptops|MacBook Pro 14|1699|7|Apple M1 Pro; 16 GB RAM; 512 GB SSD; 14.2 inch Liquid Retina XDR; Space Gray|Edit video on a high-resolution display with dedicated media acceleration and a built-in SD card reader.|10
+123|Phones|iPhone 13 Pro|649|12|Apple A15 Bionic; 6 GB RAM; 128 GB storage; 6.1 inch OLED; 120 Hz; 5G|A triple camera system with a telephoto lens and macro focus for close-up detail.|0
+101|Audio|AirPods Max|549|8|Apple; Bluetooth; active noise cancellation; over-ear headphones; 20 hours battery; Silver|Switch between noise cancellation and transparency mode with a press. A mesh canopy spreads the weight across your head.|20
+160|Tablets|Galaxy Tab S8+|699|6|Samsung; 8 GB RAM; 128 GB storage; 12.4 inch AMOLED; 120 Hz; S Pen|Sketch on a wide screen or use split view to keep notes beside your lecture slides.|0
+106|Accessories|Apple Watch Series 4|169|9|Gold; GPS; 40 mm; OLED; Bluetooth|Track daily movement, workouts and notifications from your iPhone.|15
+81|Laptops|Lenovo Yoga 920|699|4|Intel Core i7; 16 GB RAM; 512 GB SSD; 13.9 inch touchscreen; convertible|Fold the hinge to switch between typing, drawing and presenting.|0
+100|Audio|Apple AirPods|129|21|Wireless earbuds; Bluetooth; Lightning charging case; 5 hours battery|Open-fit earbuds with a pocket charging case and automatic ear detection.|0
+133|Phones|Galaxy S10|259|10|Samsung; 8 GB RAM; 128 GB storage; 6.1 inch AMOLED; 4G|A curved display with an in-screen fingerprint sensor and an ultra-wide camera.|10
+79|Laptops|ASUS ZenBook Pro Duo|1499|5|Intel Core i7; 16 GB RAM; 1 TB SSD; RTX 2060; 15.6 inch OLED; dual screen|Move editing controls to the second touchscreen and keep the main display for your project.|0
+80|Laptops|Huawei MateBook X Pro|849|1|Intel Core i7; 16 GB RAM; 512 GB SSD; 13.9 inch touchscreen|A tall 3 to 2 display gives you more vertical room for code and long documents.|10
+82|Laptops|Dell XPS 13 9300|749|9|Intel Core i5; 8 GB RAM; 256 GB SSD; 13.4 inch; USB-C|A compact notebook with narrow bezels and a backlit keyboard for travel.|0
+159|Tablets|iPad mini 2021|429|7|Apple A15; 64 GB storage; 8.3 inch; USB-C; Starlight|Read, annotate and sketch on a tablet that fits in one hand.|0
+161|Tablets|Samsung Galaxy Tab White|149|0|Wi-Fi; Android; white finish|A home tablet for reading recipes, checking mail and browsing the web.|0
+99|Audio|Amazon Echo Plus|99|6|Smart speaker; Alexa; Bluetooth; Wi-Fi; Zigbee|Play music and connect compatible smart home devices through the built-in hub.|0
+103|Audio|Apple HomePod mini|99|3|Smart speaker; Siri; AirPlay; Wi-Fi; Space Gray|A compact spherical speaker for streaming audio from an Apple device.|0
+107|Audio|Beats Flex|49|16|Wireless earphones; Bluetooth; 12 hours battery; USB-C|Magnetic earbuds clip together around your neck between listening sessions.|0
+104|Accessories|Apple iPhone Charger|19|24|USB power adapter; white finish|A wall adapter for charging a phone using a compatible cable.|0
+105|Accessories|MagSafe Battery Pack|89|6|Apple; magnetic wireless charging; Lightning|Snap a portable battery onto a compatible MagSafe iPhone.|0
+108|Accessories|iPhone 12 Silicone Case|39|11|Apple; MagSafe; plum; silicone|Protect the edges of an iPhone 12 while keeping access to magnetic charging.|25
+109|Accessories|Camera Monopod|29|18|Extendable; portable camera support|Steady your camera for long shoots without carrying a full tripod.|0
+111|Accessories|Selfie Stick Monopod|15|13|Extendable arm; phone clamp|Fit more people into group photos using a telescopic phone mount.|0
+124|Phones|iPhone X|229|4|Apple A11; 3 GB RAM; 64 GB storage; 5.8 inch OLED; 4G|Face ID and a dual rear camera in a stainless steel frame.|0
+125|Phones|Oppo A57|149|16|4 GB RAM; 64 GB storage; 6.56 inch LCD; 5000 mAh; 4G|Stereo speakers and a large battery for podcasts and streaming.|0
+126|Phones|Oppo F19 Pro Plus|249|1|8 GB RAM; 128 GB storage; 6.43 inch AMOLED; 5G|A slim Android phone with dual-view video recording.|0
+127|Phones|Oppo K1|129|0|4 GB RAM; 64 GB storage; 6.4 inch AMOLED; 4G|An Android handset with an in-display fingerprint reader.|0
+128|Phones|Realme C35|159|8|4 GB RAM; 128 GB storage; 6.6 inch LCD; 5000 mAh|A high-resolution screen for reading and a 50 MP main camera.|0
+129|Phones|Realme X|179|9|8 GB RAM; 128 GB storage; 6.53 inch AMOLED; 4G|A pop-up front camera keeps the display clear of cutouts.|15
+130|Phones|Realme XT|199|6|8 GB RAM; 128 GB storage; 6.4 inch AMOLED; 64 MP camera|Capture detailed daylight photos with a quad rear camera system.|0
+132|Phones|Galaxy S8|169|3|Samsung; 4 GB RAM; 64 GB storage; 5.8 inch AMOLED; 4G|A compact curved-screen phone with expandable storage.|0
+134|Phones|Vivo S1|159|7|6 GB RAM; 128 GB storage; 6.38 inch AMOLED; 4G|A front-facing camera and a large display for video calls.|0

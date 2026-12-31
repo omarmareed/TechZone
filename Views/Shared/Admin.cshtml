@@ -1,0 +1,27 @@
+@model Dashboard
+@{ ViewData["Title"]="Dashboard"; }
+<h1>Store dashboard</h1>
+<div class="inline"><a class="button light" href="#inventory">@Model.Products.Count products</a><a class="button light" href="#categories">Categories</a><a class="button light" href="#customers">@Model.Customers.Count customers</a><a class="button light" href="#orders">@Model.Orders.Count orders</a></div>
+<div id="inventory" class="row"><h2>Inventory</h2><a class="button" href="/Admin/Edit">Add product</a></div>
+<section class="panel scroll"><table>
+<thead><tr><th>Product</th><th>Category</th><th>Units</th><th>Price</th><th>Visibility</th><th>Actions</th></tr></thead>
+<tbody>
+@foreach(var p in Model.Products){
+<tr><td><a href="/Admin/Edit/@p.Id">@p.Name</a></td><td>@p.Category!.Name</td><td>@p.Stock</td><td>@p.Current.ToString("C") @(p.OnSale?$"(-{p.Discount}%)":"")</td><td>@(p.IsHidden?"Hidden":"Listed")</td>
+<td><form class="inline" asp-action="Remove" method="post" data-confirm="Remove this product from the catalog?"><a class="link" href="/Admin/Edit/@p.Id">Edit</a><button class="plain red" name="id" value="@p.Id">Remove</button></form></td></tr>}
+</tbody></table></section>
+<h2 id="categories">Categories</h2>
+<section class="panel">
+@foreach(var c in Model.Categories){
+<form class="line" method="post" asp-action="Category">
+<input type="hidden" name="id" value="@c.Id"><input name="name" aria-label="Category name" required value="@c.Name"><button class="light">Rename</button><button class="plain red" name="remove" value="true">Delete</button></form>}
+<form class="inline" method="post" asp-action="Category"><input name="name" required placeholder="New category"><button>Add category</button></form>
+</section>
+<h2 id="customers">Customer history</h2>
+@foreach(var c in Model.Customers){
+var history=Model.Orders.Where(o=>o.ShopperId==c.Id);
+<details class="panel"><summary>@c.FullName · @c.Email · @history.Count() orders</summary>
+@foreach(var order in history){<partial name="_Order" model="order"/>}</details>}
+<h2 id="orders">Orders</h2>
+@if(Model.Orders.Count==0){<p>No orders yet.</p>}
+@foreach(var order in Model.Orders){<partial name="_Order" model="order"/>}

@@ -1,0 +1,31 @@
+@model Product
+@{ ViewData["Title"]=Model.Name; }
+<a class="back" href="/">← All products</a>
+<section class="detail">
+<div class="photo"><img src="@Model.ImageUrl" alt="@Model.Name"></div>
+<div><small>@Model.Category!.Name</small><h1>@Model.Name</h1>
+<h2>@Model.Current.ToString("C") @if(Model.OnSale){<del>@Model.Price.ToString("C")</del>}</h2>
+<p>@Model.Description</p>
+<h3>Specifications</h3>
+@foreach(var s in Model.Specifications.Split(';')){<span class="chip">@s.Trim()</span>}
+<p class="@(Model.Available?"green":"red")">@(Model.Available?Model.Stock+" units in stock":"Out of stock · 0 units")</p>
+<partial name="_Actions" model="Model"/></div></section>
+@if(ViewBag.Recent is Product recent){
+<p>Recently viewed · <a class="link" href="/Shop/Details/@recent.Id">@recent.Name</a></p>}
+@{
+ List<Review> reviews=ViewBag.Reviews;
+ var mine=reviews.FirstOrDefault(r=>r.Owner==User.FindFirstValue(ClaimTypes.NameIdentifier));
+}
+<section id="reviews">
+<h2>Customer reviews <small>@reviews.Count</small></h2>
+@if(reviews.Count>0){<strong>@reviews.Average(r=>r.Rating).ToString("0.0") / 5 · Verified purchases</strong>}
+@if(ViewBag.CanReview){
+<form asp-controller="Shop" asp-action="Rate" method="post" class="panel stack">
+<input type="hidden" name="id" value="@Model.Id">
+<label>Rating<select name="rating" required><option value="">Select a rating</option>
+@for(int i=5;i>=1;i--){<option value="@i" selected="@(mine?.Rating==i)">@i / 5</option>}</select></label>
+<label>Review<textarea name="comment" maxlength="500" required placeholder="What worked well for you?">@mine?.Comment</textarea></label>
+<button>@(mine==null?"Post review":"Update review")</button></form>
+}else{<p>Only customers with a paid, non-cancelled order can review this product.</p>}
+@foreach(var r in reviews){<article class="panel"><div class="row"><strong>@r.Author · @r.Rating / 5</strong><small>@r.Updated.ToString("d")</small></div><p dir="auto">@r.Comment</p></article>}
+</section>

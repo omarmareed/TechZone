@@ -1,0 +1,10 @@
+@model List<Notice>
+@{ViewData["Title"]="Email notifications";}
+<a href="/Cart/Orders" class="back">← My orders</a>
+<h1>Email notifications</h1>
+<p>Local previews stay in this account. SMTP delivery requires server configuration and a real address.</p>
+@if(Model.Count==0){<p class="panel">Your first order confirmation will appear here.</p>}
+@foreach(var notice in Model){
+<details class="panel" open="@(notice==Model.First())"><summary>@notice.Subject <span class="chip">@notice.State</span></summary>
+<small>To @notice.Destination · @notice.Created.ToString("g")</small>
+<p style="white-space:pre-line">@notice.Body</p></details>}

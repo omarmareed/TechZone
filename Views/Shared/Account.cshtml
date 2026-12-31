@@ -1,0 +1,12 @@
+@model Credentials
+@{bool register=Context.Request.Path.Value!.EndsWith("Register",StringComparison.OrdinalIgnoreCase);
+ ViewData["Title"]=register?"Create account":"Sign in";}
+<section class="panel compact"><h2>@ViewData["Title"]</h2>
+<form class="stack" method="post" asp-action="@(register?"Register":"Login")" asp-route-returnUrl="@Context.Request.Query["ReturnUrl"]">
+<div asp-validation-summary="All"></div>
+@if(register){<label>Full name<input asp-for="FullName" required></label>}
+<label>Email<input asp-for="Email" type="email" required></label>
+<label>Password<input type="password" asp-for="Password" required></label>
+@if(register){<small>At least 8 characters with upper and lower case, a number and a symbol.</small>}
+<button>@ViewData["Title"]</button>
+<a class="link" href="@(register?"/Account/Login":"/Account/Register")">@(register?"Already registered? Sign in":"New here? Create account")</a></form></section>

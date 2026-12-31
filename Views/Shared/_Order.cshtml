@@ -1,0 +1,19 @@
+@model Order
+@inject ShopDb Store
+<section class="panel">
+<div class="row"><strong>Order #@Model.Id</strong><span class="chip">@Model.Status</span></div>
+<small>@Model.Created.ToString("g") · @(Model.Status==Stage.Cancelled?"Cancelled":"Paid") · Simulation</small>
+@foreach(var item in Model.Items){
+<div class="line"><span class="grow">@if(User.IsInRole("Customer") && Store.Catalog.Any(p=>p.Id==item.ProductId)){<a class="link" href="/Shop/Details/@item.ProductId">@item.Name</a>}else{<span>@item.Name</span>} × @item.Quantity</span><span>@item.UnitPrice.ToString("C") each</span><strong>@((item.UnitPrice*item.Quantity).ToString("C"))</strong></div>
+}
+<h3>Total @Model.Total.ToString("C")</h3>
+@if(User.IsInRole("Customer") && Model.Status is Stage.Pending or Stage.Processing){
+<form asp-controller="Cart" asp-action="Cancel" method="post" data-confirm="Cancel this order and return all items to inventory? This also removes reviews if you have no other purchase of those products.">
+<button name="id" value="@Model.Id" class="plain red">Cancel order</button></form>
+}
+@if(User.IsInRole("Administrator") && Model.Status is not (Stage.Cancelled or Stage.Delivered)){
+<form class="inline" asp-action="Status" asp-controller="Admin" method="post">
+<input type="hidden" name="id" value="@Model.Id"><span class="grow">@Model.Shopper.Email</span>
+<select name="status" aria-label="Order status">@foreach(var stage in Enum.GetValues<Stage>().Where(s=>s>=Model.Status && s!=Stage.Cancelled)){<option selected="@(Model.Status==stage)">@stage</option>}</select><button>Update</button></form>
+}
+</section>

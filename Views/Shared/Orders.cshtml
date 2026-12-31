@@ -1,0 +1,7 @@
+@model List<Order>
+@{ViewData["Title"]="My orders";}
+<div class="row"><h1>My orders</h1><a class="button light" href="/Cart/Inbox">Email notifications</a></div>
+<p>Open a purchased product to leave a review. You can cancel until shipment.</p>
+<a class="link" href="/Cart/Orders">Show full history</a>
+@if(!Model.Any()){<p>No orders yet.</p>}
+@foreach(var order in Model){<partial name="_Order" model="order"/>}

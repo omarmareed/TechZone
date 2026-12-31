@@ -1,0 +1,65 @@
+@model Gallery
+@{
+ ViewData["Title"]="Shop";
+ var r=Context.Request.Query;
+ var sorted=r["sort"].ToString();
+ var filtered=r.Any(x=>!string.IsNullOrEmpty(x.Value));
+}
+@if(!filtered && Model.Feature is Product f){
+<section class="hero">
+<div><span class="eyebrow"><i></i> FEATURED PICK</span>
+<h1>@f.Name</h1>
+<p>@f.Category!.Name · @f.Stock units in stock</p>
+<div class="offer"><a class="button dark" href="/Shop/Details/@f.Id">Shop now <svg><use href="#arrow"/></svg></a><strong>@f.Current.ToString("C")</strong>@if(f.OnSale){<del>@f.Price.ToString("C")</del>}</div></div>
+<a class="heroImage" href="/Shop/Details/@f.Id"><img src="@f.ImageUrl" alt="@f.Name"></a>
+</section>
+}
+@if(Model.Recommendations.Count>0){
+<section class="personal" aria-labelledby="recommended">
+<div class="row"><h2 id="recommended">Recommended for you</h2><a class="link" href="/Cart/Orders">My orders →</a></div>
+<small>Based on your previous purchases and price range</small>
+<div class="matches">
+@foreach(var item in Model.Recommendations){
+<a class="match" data-recommendation="@item.Id" href="/Shop/Details/@item.Id">
+<img src="@item.ImageUrl" alt=""><div><small>@item.Category!.Name</small>
+<h3>@item.Name</h3><strong>@item.Current.ToString("C")</strong>
+@if(item.OnSale){<del>@item.Price.ToString("C")</del>}</div>
+<svg><use href="#arrow"/></svg></a>
+}
+</div>
+</section>
+}
+<div id="catalog" class="row title"><h2>@(filtered?"Search results":"Explore products") <small>@Model.Results.Count@(filtered?" of "+Model.Count:"")</small></h2>
+@if(filtered){<a class="link" href="/">Clear all</a>}</div>
+<form id="filters" method="get" action="/#catalog">
+<input type="hidden" name="q" value="@r["q"]">
+<div class="toolbar"><div class="tabs">
+<button name="category" value="" class="@(string.IsNullOrEmpty(r["category"])?"active":"")">All products</button>
+@foreach(var c in Model.Categories){
+<button name="category" value="@c.Id" class="@(r["category"]==c.Id.ToString()?"active":"")">@c.Name</button>
+}
+</div>
+<button type="button" id="filterToggle" aria-controls="extra"><svg viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg> Filters</button>
+<select aria-label="Sort products" name="sort" id="sort">
+<option value="">Featured</option><option value="low" selected="@(sorted=="low")">Price ↑</option><option value="high" selected="@(sorted=="high")">Price ↓</option><option value="popular" selected="@(sorted=="popular")">Popularity</option>
+</select></div>
+<div id="extra" hidden="@(!r.ContainsKey("min")||string.IsNullOrEmpty(r["min"])&&string.IsNullOrEmpty(r["max"])&&r["sale"]!="true"&&r["stock"]!="true")">
+<label>Min $ <input name="min" value="@r["min"]" type="number" min="0" step=".01"></label>
+<label>Max $ <input name="max" value="@r["max"]" type="number" min="0" step=".01"></label>
+<label class="check"><input type="checkbox" name="stock" value="true" checked="@(r["stock"]=="true")"> In stock</label>
+<label class="check"><input type="checkbox" name="sale" value="true" checked="@(r["sale"]=="true")"> On sale</label>
+<button id="apply" name="category" value="@r["category"]">Apply filters</button></div>
+</form>
+<section class="grid">
+@foreach(var p in Model.Results){
+<article class="card">
+<a class="photo" href="/Shop/Details/@p.Id">
+@if(p.OnSale){<span class="badge">−@p.Discount%</span>}
+<img src="@p.ImageUrl" alt="@p.Name"></a>
+<div class="info"><div class="row"><small>@p.Category!.Name</small><small class="@(p.Available?"green":"red")">@(p.Available?$"In stock · {p.Stock}":"Out of stock")</small></div>
+<h3><a href="/Shop/Details/@p.Id">@p.Name</a></h3>
+<strong>@p.Current.ToString("C")</strong> @if(p.OnSale){<del>@p.Price.ToString("C")</del>}
+<partial name="_Actions" model="p"/></div></article>
+}
+</section>
+@if(Model.Results.Count==0){<p class="panel">No matches. Try removing a filter or searching by brand.</p>}

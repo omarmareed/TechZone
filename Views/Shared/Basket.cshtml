@@ -1,0 +1,40 @@
+@model Basket
+@{bool paying=Model.Token!=null; ViewData["Title"]=paying?"Checkout":"Shopping bag";}
+<a class="back" href="/">← Continue shopping</a>
+<h1>@ViewData["Title"]</h1>
+@if(!Model.Items.Any()){<p class="panel">Your bag is empty. <a class="link" href="/">Explore products</a></p>}
+else {
+<section class="panel">
+@foreach(var i in Model.Items){
+var p=i.Product;
+<div class="line">
+<img src="@p.ImageUrl" alt="">
+<div class="grow"><h3>@p.Name</h3>
+<small>@if(p.Price!=Model.Unit(i)){<del>@p.Price.ToString("C")</del>} @Model.Unit(i).ToString("C") each · Discount @((p.Price-Model.Unit(i)).ToString("C")) each</small>
+@if(!p.Available||p.Stock<i.Quantity){<p class="red">@(p.Available?$"Only {p.Stock} left.":"Unavailable. Remove this item.")</p>}</div>
+@if(!paying){
+<form class="inline" method="post" asp-action="Change">
+<input name="id" type="hidden" value="@i.Id"><input aria-label="Quantity" name="quantity" type="number" value="@i.Quantity" min="1" max="@p.Stock" required>
+<button class="light">Update</button><button class="plain red" name="remove" value="true" formnovalidate>Remove</button>
+</form>
+}else if(Model.Buy!=null){
+<form method="get" action="/Cart/Checkout" class="inline">
+<input type="hidden" name="buy" value="@p.Id"><label>Qty <input type="number" name="quantity" min="1" max="@p.Stock" value="@i.Quantity" required></label>
+<button class="light">Update total</button></form>
+}else{<span>Qty @i.Quantity</span>}
+<strong>@((Model.Unit(i)*i.Quantity).ToString("C"))</strong></div>
+}
+<div class="row"><h2>Total</h2><h2>@Model.Total.ToString("C")</h2></div>
+@if(!paying){<a class="button" href="/Cart/Checkout">Checkout</a>}
+else{
+<form asp-action="Pay" method="post" class="stack">
+<input name="token" value="@Model.Token" type="hidden">
+<label>Simulated payment
+<select name="outcome" required><option value="success">Approve payment</option><option value="fail">Decline payment</option></select></label>
+<small>No card or real payment is needed.</small>
+<button id="confirmPayment">Confirm payment</button>
+<small id="quantityHint" hidden>Update the total to confirm your new quantity.</small>
+<a class="link" href="@(Model.Buy==null?"/Cart":"/Shop/Details/"+Model.Buy)">Review items</a>
+</form>
+}
+</section>}

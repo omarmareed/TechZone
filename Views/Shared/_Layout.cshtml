@@ -1,0 +1,48 @@
+@inject ShopDb Db
+@inject TechZone.Services.Assistant Assistant
+@{
+ var uid=User.FindFirstValue(ClaimTypes.NameIdentifier);
+ bool admin=User.IsInRole("Administrator");
+ var count=uid==null?0:Db.Carts.Where(c=>c.ShopperId==uid).SelectMany(c=>c.Items).Sum(i=>i.Quantity);
+}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@ViewData["Title"] · TechZone</title>
+<link rel="stylesheet" href="/site.css" asp-append-version="true">
+<script defer src="/site.js" asp-append-version="true"></script>
+</head><body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 018 0v3"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M10 3Q10 12 1 13Q10 14 10 23Q11 14 20 13Q11 12 10 3ZM19 1v7M15.5 4.5h7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</svg>
+<header><nav class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 34 34"><path fill="currentColor" d="M7 2H34L29 11H2ZM12 13H24L13 32H1ZM25 21H34L28 32H19Z"/></svg>TechZone</a>
+<form class="search" action="/" method="get"><svg><use href="#search"/></svg><input aria-label="Search" name="q" value="@Context.Request.Query["q"]" placeholder="Search products, brands and more"><button aria-label="Submit search">↵</button></form>
+<button class="ask" id="toggle" aria-controls="chat" aria-expanded="false"><svg><use href="#star"/></svg>Ask Zone</button>
+@if(admin){<a href="/Admin">Dashboard</a>}
+else if(uid!=null){<a href="/Cart/Orders">Orders</a>}
+@if(uid==null){<a class="login" href="/Account/Login"><svg><use href="#user"/></svg>Sign in</a>}
+else {<form asp-controller="Account" asp-action="Logout" method="post"><button class="plain">Sign out</button></form>}
+@if(!admin){<a class="bag" href="/Cart" aria-label="Shopping bag"><svg><use href="#bag"/></svg><b>@count</b></a>}
+</nav></header>
+<main class="wrap">
+@if(TempData["Error"] is string error){<div role="alert" class="alert">@error</div>}
+@if(TempData["Success"] is string ok){<div role="status" class="success">@ok</div>}
+@RenderBody()
+</main>
+<footer class="wrap">TechZone &nbsp; / &nbsp; Student store · Simulated payments only</footer>
+<aside id="chat" hidden data-role="@(admin?"admin":uid==null?"guest":"customer")">
+<div class="row"><strong>Zone assistant</strong><button id="close" class="plain" aria-label="Close chat">×</button></div>
+<small>@(Assistant.Connected?"AI · Live catalog":"Offline catalog search · AI key not configured")</small>
+<div class="chatTools"><select id="language" aria-label="Chat language"><option value="auto">Auto</option><option value="en">English</option><option value="ar">العربية</option><option value="he">עברית</option></select>
+
+<button id="clearChat" class="plain">Clear history</button></div>
+<div id="messages" aria-live="polite"><p id="welcome">What are you looking for?</p><button class="suggest">Laptop under $800 with 16 GB RAM</button><button class="suggest">Compare iPhone 13 Pro and Galaxy S10</button></div>
+<form id="question">@Html.AntiForgeryToken()<div class="row"><input aria-label="Your question" required maxlength="500" placeholder="Ask about a product…"><button>Send</button></div>
+<label class="check"><input type="checkbox" id="fail"> Simulate API failure</label></form>
+</aside>
+</body></html>

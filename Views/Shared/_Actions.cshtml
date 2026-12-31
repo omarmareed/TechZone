@@ -1,0 +1,10 @@
+@model Product
+@if(Model.Available && !User.IsInRole("Administrator")){
+<div class="actions">
+@if(User.Identity!.IsAuthenticated){
+<form method="post" asp-controller="Cart" asp-action="Add"><input type="hidden" name="id" value="@Model.Id"><button class="light">Add to cart</button></form>
+}else{
+<a class="button light" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Shop/Details/@Model.Id">Add to cart</a>
+}
+<a class="button" href="/Cart/Checkout?buy=@Model.Id">Buy now</a></div>
+}else if(User.IsInRole("Administrator")){<a class="button light" href="/Admin/Edit/@Model.Id">Edit product</a>}

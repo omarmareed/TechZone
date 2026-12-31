@@ -1,0 +1,19 @@
+@model Product
+@{ViewData["Title"]=Model.Id==0?"Add product":"Edit product";}
+<a class="back" href="/Admin">← Dashboard</a>
+<form class="panel stack" method="post" asp-action="Save">
+<h2>@ViewData["Title"]</h2><div asp-validation-summary="All"></div>
+<input asp-for="Id" type="hidden"><input name="originalStock" type="hidden" value="@(ViewBag.Original??Model.Stock)">
+<label>Name<input asp-for="Name" required></label>
+<label>Category<select asp-for="CategoryId">@foreach(Category c in ViewBag.Categories){<option value="@c.Id">@c.Name</option>}</select></label>
+<label>Image URL<input asp-for="ImageUrl" placeholder="/images/78.webp or https://…" required></label>
+<label>Description<textarea asp-for="Description" required></textarea></label>
+<label>Specifications (separate with semicolons)<textarea asp-for="Specifications" required></textarea></label>
+<div class="inline"><label>Price ($)<input asp-for="Price" type="number" step=".01" min=".01" required></label>
+<label>Stock<input asp-for="Stock" min="0" required></label></div>
+<label class="check"><input asp-for="IsHidden"> Hide from store and assistant</label>
+<h3>Discount · up to seven days</h3>
+<div class="inline"><label>Percent (0 to disable)<input asp-for="Discount" min="0" max="99" required></label>
+<label>Starts<input asp-for="Starts" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}"></label>
+<label>Ends<input asp-for="Ends" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}"></label></div>
+<button>Save product</button></form>
